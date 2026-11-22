@@ -1,0 +1,217 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f5f7fb"><meta name="apple-mobile-web-app-capable" content="yes"><title>Quản lý căn hộ</title><style>
+:root{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#172338;background:#f5f7fb}*{box-sizing:border-box}body{margin:0}header{padding:calc(env(safe-area-inset-top) + 18px) 18px 14px;background:white;position:sticky;top:0;z-index:2;border-bottom:1px solid #e9edf3}header h1{font-size:24px;margin:0}header small{color:#788397}main{max-width:1000px;margin:auto;padding:18px 16px 115px}.card{background:white;border:1px solid #e7ebf2;border-radius:18px;padding:16px;margin-bottom:13px;box-shadow:0 3px 14px #15213a07}.flex{display:flex;align-items:center;justify-content:space-between;gap:10px}.muted{color:#79869a;font-size:13px}.big{font-size:26px;font-weight:750}h2{font-size:18px;margin:20px 0 12px}h3{margin:0 0 7px;font-size:16px}button{font:inherit;border:0;border-radius:12px;padding:11px 14px;background:#edf2f9;color:#203653;font-weight:650;cursor:pointer}button.primary{background:#1769e8;color:white}button.danger{background:#fff0f0;color:#d33232}button:disabled{opacity:.5}.full{width:100%}nav{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;backdrop-filter:blur(15px);display:flex;justify-content:space-around;padding:10px 4px calc(env(safe-area-inset-bottom) + 10px);border-top:1px solid #e5e9f0;z-index:4}nav button{background:transparent;color:#8793a5;font-size:11px;padding:4px 3px;min-width:65px}nav button.active{color:#1769e8}nav button b{display:block;font-size:23px;margin-bottom:3px}label{display:block;color:#536174;font-size:13px;font-weight:600;margin:13px 0 6px}input,select,textarea{width:100%;border:1px solid #dce3ed;background:#fafbfe;border-radius:12px;padding:13px;font:inherit;color:#18273a;min-height:46px}textarea{min-height:75px}input:focus,select:focus{outline:2px solid #90b9ff}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tag{border-radius:99px;padding:5px 9px;font-size:12px;font-weight:700;background:#e9f8ee;color:#168448}.tag.red{background:#ffeaea;color:#c83e3e}.tag.gray{background:#f0f2f5;color:#657080}.hide{display:none!important}.calendar{overflow-x:auto}.calgrid{display:grid;grid-template-columns:145px repeat(var(--days,31),minmax(37px,1fr));min-width:max-content;gap:4px}.calhead{text-align:center;font-size:11px;color:#64748b;padding:9px 0}.roomname{font-size:12px;font-weight:700;align-self:center;overflow:hidden}.day{border-radius:9px;padding:11px 0;text-align:center;background:#dcfce7;color:#166534;font-weight:700;font-size:12px;cursor:pointer}.day.busy{background:#fee2e2;color:#b91c1c}.day.today{outline:2px solid #1769e8;outline-offset:-2px}.row-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stats .card{margin:0}.empty{text-align:center;padding:35px 12px;color:#8793a5}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:8px}dialog{border:0;border-radius:22px;width:min(94vw,520px);max-height:90vh;overflow:auto;padding:0;box-shadow:0 20px 70px #17233845}dialog::backdrop{background:#0c1d36a0}.dialogbody{padding:20px}.dialogfoot{display:flex;gap:10px;margin-top:18px}.dialogfoot button{flex:1}.notice{font-size:12px;color:#718097;line-height:1.5}.switcher{display:flex;gap:6px}.switcher button{padding:8px 12px}.pill{font-size:12px;background:#f0f5fc;padding:5px 8px;border-radius:9px}hr{border:0;border-top:1px solid #e8edf3;margin:14px 0}
+ .monthgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.monthday{min-height:64px;padding:7px 3px;border-radius:11px;background:#bbf7d0;color:#14532d;text-align:center;border:1px solid #86efac;cursor:pointer}.monthday.busy{background:#fecaca;color:#991b1b;border-color:#fca5a5}.monthday.selected{outline:3px solid #2563eb;outline-offset:1px}.monthday.blank{background:transparent;border:0;cursor:default}.monthday strong{display:block;font-size:15px}.monthday small{display:block;font-size:10px;margin-top:5px}.weekday{text-align:center;font-size:12px;color:#64748b}.roomitem{padding:12px;border:1px solid #e5e7eb;border-radius:12px;margin:8px 0;display:flex;align-items:center;justify-content:space-between;gap:8px}.roomitem.busy{background:#fff1f2}.roomitem.free{background:#f0fdf4}.smallbtn{padding:7px 10px;font-size:12px}@media(max-width:550px){.monthday{min-height:51px}.monthday small{font-size:9px}nav button{min-width:0;font-size:10px}nav button b{font-size:19px}} 
+/* V5: compact occupancy tiles */
+.occupancy-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:10px}
+.occupancy-tile{min-height:158px;aspect-ratio:1/1;text-align:left;background:#fff;border:1px solid #f2c5c5;border-left:5px solid #e34a4a;border-radius:16px;padding:12px;display:flex;flex-direction:column;justify-content:space-between;gap:7px;overflow:hidden;box-shadow:0 2px 8px #15213a08}
+.occupancy-tile:hover{background:#fff7f7}.tile-apt{font-weight:800;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tile-guest{font-size:13px;font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tile-meta{font-size:11px;color:#657080;line-height:1.4}.tile-bottom{font-size:12px;color:#9d3030;font-weight:700}.room-details{min-width:0;flex:1}.room-details .muted{line-height:1.55}.roomitem{align-items:center;padding:8px 10px!important;gap:8px;margin:5px 0!important;border-radius:10px!important}.roomitem .muted{font-size:12px;line-height:1.35}.roomitem b{font-size:13px}.roomitem .smallbtn{padding:6px 9px;font-size:12px}.room-details{line-height:1.3}
+@media(max-width:550px){.occupancy-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.occupancy-tile{min-height:145px;padding:10px}}
+
+/* V7: lịch thu nhỏ khoảng 30%, danh sách phòng dạng ô vuông */
+#tab2>.card:first-of-type{max-width:710px;padding:12px}
+#tab2 .monthgrid{gap:4px}
+#tab2 .monthday{min-height:44px;padding:4px 2px;border-radius:8px}
+#tab2 .monthday.past{background:#fff;color:#64748b;border:1px solid #e2e8f0}
+#tab2 .monthday.past small{color:#94a3b8}
+#tab2 .monthday strong{font-size:13px}
+#tab2 .monthday small{font-size:9px;margin-top:2px}
+#tab2 .weekday{font-size:11px}
+#tab2 #monthTitle{margin:8px 0}
+#tab2 .notice{margin:8px 0 0}
+#roomDayList{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:9px}
+.room-square{width:100%;aspect-ratio:1/1;min-height:145px;text-align:left;display:flex;flex-direction:column;align-items:flex-start;gap:5px;padding:11px;border-radius:12px;border:1px solid #86efac;background:#f0fdf4;color:#14532d;overflow:hidden}
+.room-square.busy{border-color:#fca5a5;background:#fff1f2;color:#991b1b}
+.room-square-name{font-size:15px;font-weight:800;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.room-square-sub,.room-square-phone{font-size:11px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.room-square-state{font-size:11px;font-weight:700}
+.room-square-guest{font-size:12px;font-weight:650;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.room-square-phone{margin-top:auto}
+.room-square:hover{filter:brightness(.97)}
+@media(max-width:550px){#tab2>.card:first-of-type{max-width:100%}#tab2 .monthday{min-height:40px;padding:3px 1px}#tab2 .monthday strong{font-size:12px}#tab2 .monthday small{font-size:8px}#roomDayList{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.room-square{min-height:135px;padding:9px}}
+.finance-switch{display:flex;gap:8px;margin:12px 0 18px}.finance-switch button{flex:1}.finance-switch button.active{background:#1769e8;color:white}
+/* V12: compact iPhone 14 Pro Max (430 CSS px), scalable to smaller phones */
+@media (max-width: 550px) {
+  html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+  body { font-size:13px; line-height:1.4; overflow-x:hidden; }
+  header { padding:calc(env(safe-area-inset-top) + 10px) 12px 9px; }
+  header h1 { font-size:19px; line-height:1.2; }
+  header small { font-size:9px; letter-spacing:.035em; }
+  main { padding:10px 10px calc(90px + env(safe-area-inset-bottom)); }
+  h2 { font-size:15px; margin:12px 0 9px; }
+  h3 { font-size:14px; }
+  .card { padding:11px; border-radius:13px; margin-bottom:9px; }
+  .sectionhead { gap:6px; min-width:0; }
+  .sectionhead h2 { min-width:0; }
+  button { font-size:12px; padding:9px 10px; border-radius:9px; }
+  .sectionhead button { white-space:nowrap; font-size:11px; padding:8px 9px; }
+  .muted, .notice { font-size:11px; }
+  .big { font-size:19px; overflow-wrap:anywhere; }
+  .stats { gap:7px; }
+  .stats .card { padding:10px; }
+  .tag { font-size:10px; padding:4px 6px; white-space:normal; }
+  .flex { gap:7px; min-width:0; }
+  .flex > div { min-width:0; }
+  label { font-size:11px; margin:9px 0 4px; }
+  input,select,textarea { font-size:16px; padding:9px; min-height:42px; border-radius:9px; }
+  .two { gap:8px; }
+  .row-actions { gap:5px; margin-top:8px; }
+  .row-actions button { font-size:11px; padding:7px 9px; }
+  .occupancy-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; }
+  .occupancy-tile { min-width:0; min-height:0; aspect-ratio:1/1; padding:9px; gap:4px; border-radius:12px; }
+  .tile-apt { font-size:13px; }
+  .tile-guest { font-size:11px; }
+  .tile-meta { font-size:10px; }
+  .tile-bottom { font-size:10px; overflow-wrap:anywhere; }
+  #reservedList { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+  #reservedList > .card { min-width:0; margin:0; padding:10px; overflow:hidden; overflow-wrap:anywhere; }
+  #reservedList .flex { align-items:flex-start; flex-wrap:wrap; }
+  #reservedList .muted { font-size:10px; }
+  #reservedList .row-actions button { flex:1 1 auto; }
+  #tab2 .monthgrid { gap:3px; }
+  #tab2 .monthday { min-height:36px; border-radius:7px; padding:3px 1px; }
+  #tab2 .monthday strong { font-size:11px; }
+  #tab2 .monthday small { font-size:8px; margin-top:1px; }
+  #tab2 .weekday { font-size:10px; }
+  #tab2 .card > .flex { flex-wrap:wrap; }
+  #roomDayList { grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; }
+  .room-square { min-width:0; min-height:0; aspect-ratio:1/1; padding:8px; gap:3px; }
+  .room-square-name { font-size:13px; }
+  .room-square-sub,.room-square-phone,.room-square-state { font-size:10px; }
+  .room-square-guest { font-size:11px; }
+  .finance-switch { margin:8px 0 12px; }
+  .dialogbody { padding:13px; }
+  dialog { width:min(96vw,520px); max-height:calc(100dvh - 24px); border-radius:15px; }
+  .dialogfoot { gap:6px; }
+  nav { padding:6px 3px calc(env(safe-area-inset-bottom) + 7px); }
+  nav button { font-size:9px; padding:3px 1px; min-width:0; flex:1; }
+  nav button b { font-size:17px; margin-bottom:2px; }
+}
+@media (max-width: 375px) {
+  main { padding-left:8px; padding-right:8px; }
+  #reservedList { grid-template-columns:1fr; }
+  .occupancy-tile { padding:7px; }
+  .tile-meta { font-size:9px; }
+}
+
+@media(max-width:550px){
+ header{padding:6px 12px 5px!important;min-height:0!important}
+ header h1{font-size:15px!important;margin:0!important;line-height:1.25!important}
+ #tab1 .sectionhead{margin:0 0 7px!important}
+ #tab1 .sectionhead h2{font-size:12px!important;margin:0!important}
+ #tab1 .sectionhead button{font-size:10px!important;padding:6px 8px!important}
+ #tab1 .empty{font-size:11px!important;padding:14px 6px!important}
+ #tab4 .sectionhead h2{font-size:13px!important}
+ #tab4 .finance-switch{margin:4px 0 8px!important;gap:5px!important}
+ #tab4 .finance-switch button{padding:6px!important;font-size:11px!important}
+ #tab4 .card{padding:8px!important;margin-bottom:6px!important}
+ #tab4 .compact-filter{display:grid;grid-template-columns:1fr 1fr;gap:4px 7px;align-items:end}
+ #tab4 .compact-filter>label{grid-column:1/-1;font-size:10px;margin:0!important}
+ #tab4 .compact-filter>select{grid-column:1/-1;height:30px;min-height:30px;padding:3px 7px;font-size:12px}
+ #tab4 .compact-filter>.two{grid-column:1/-1;gap:6px}
+ #tab4 .compact-filter .two label{font-size:9px;margin:2px 0!important}
+ #tab4 .compact-filter input[type=date]{font-size:12px;min-height:30px;height:32px;padding:3px 5px;width:100%;min-width:0}
+ #tab4 #reportRevenue,#tab4 #reportExpense{font-size:18px!important;line-height:1.15!important;margin-top:2px}
+ #tab4 .card>.muted{font-size:10px!important;margin-top:5px!important}
+ #tab4 .notice{display:none}
+ #bookingDialog .two input[type=date]{font-size:13px;min-width:0;padding:5px;min-height:35px}
+ #bookingDialog .two label{font-size:10px}
+}
+
+.reserved-dates{font-size:11px;font-weight:700;color:#2563eb;margin-top:5px}
+.room-square-dates{font-size:10px;font-weight:700;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+#incomeRows{margin-top:9px;border:1px solid #e2e8f0;border-radius:10px;overflow:hidden;background:white}
+.income-head,.income-row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr);gap:5px;align-items:center;padding:9px 10px;font-size:12px}
+.income-head{background:#f1f5f9;font-size:10px;font-weight:700;color:#64748b}
+.income-row+.income-row{border-top:1px solid #e2e8f0}
+.income-row span,.income-row strong{min-width:0;overflow-wrap:anywhere}
+.income-row strong{text-align:right}
+.income-empty{padding:13px;font-size:11px}
+@media(max-width:550px){.income-head,.income-row{font-size:10px;padding:7px 6px;gap:3px}.income-head{font-size:9px}.reserved-dates{font-size:10px}.room-square-dates{font-size:9px}}
+
+.reserved-filter{display:flex;align-items:end;gap:7px;margin:0 0 10px;flex-wrap:wrap}
+.reserved-filter label{flex-basis:100%;margin:0;font-size:11px;color:#64748b}
+.reserved-filter input{flex:1;min-width:0;max-width:230px}
+.reserved-filter button{flex:0 0 auto}
+.tile-checkin{font-size:10px;color:#475569;font-weight:600;line-height:1.3;overflow-wrap:anywhere}
+@media(max-width:550px){.tile-checkin{font-size:9px}.reserved-filter input{height:35px;min-height:35px;font-size:13px}.reserved-filter button{font-size:11px;padding:8px}}
+.overview-actions{display:flex;justify-content:flex-end;margin:8px 0 12px}.reserved-saved{font-size:10px;color:#64748b;margin-top:3px}@media(max-width:550px){.overview-actions{margin:5px 0 9px}.reserved-saved{font-size:9px}}
+
+.quick-search{width:100%;margin:0 0 10px;min-height:36px!important;font-size:13px!important}
+.booking-summary{font-size:12px;line-height:1.55;margin:8px 0}
+.income-row span{display:flex;flex-direction:column;gap:3px}
+.income-row small{font-size:10px;font-weight:400;color:#64748b;overflow-wrap:anywhere}
+.income-row strong{text-align:left}
+@media(max-width:550px){.quick-search{font-size:12px!important;padding:7px!important}.income-head,.income-row{grid-template-columns:1.1fr 1.25fr .8fr}.income-row{font-size:10px}.income-row small{font-size:9px}.income-row strong{font-size:10px}}
+</style></head><body><header><h1 id="heading">Tổng quan</h1></header><main>
+<section id="tab0"><div class="stats"><div class="card"><div class="muted">Đang thuê</div><div class="big" id="activeCount">0</div></div><div class="card"><div class="muted">Căn còn trống hôm nay</div><div class="big" id="freeCount">0</div></div></div><div class="overview-actions"><button class="primary" onclick="openBooking('active')">+ Đặt phòng</button></div><h2>Khách đang thuê</h2><input class="quick-search" id="activeSearch" placeholder="🔎 Tìm tên khách, SĐT, căn hộ" oninput="renderActiveList()"><div id="activeList" class="occupancy-grid"></div></section>
+<section id="tab1" class="hide"><div class="sectionhead"><h2>Đặt phòng trước</h2><button class="primary" onclick="openBooking('reserved')">+ Thêm khách</button></div><div class="reserved-filter"><label for="reservedDate">Xem đặt trước theo ngày</label><input type="date" id="reservedDate" onchange="renderReservedList()"><button type="button" onclick="document.getElementById('reservedDate').value='';renderReservedList()">Tất cả</button></div><input class="quick-search" id="reservedSearch" placeholder="🔎 Tìm tên khách, SĐT, căn hộ" oninput="renderReservedList()"><div id="reservedList"></div></section>
+<section id="tab2" class="hide"><div class="sectionhead"><h2>Lịch phòng</h2><div class="switcher"><button onclick="moveMonth(-1)">‹</button><button onclick="moveMonth(0)">Hôm nay</button><button onclick="moveMonth(1)">›</button></div></div><div class="card"><div class="flex"><span class="tag">Xanh: Còn phòng trống</span><span class="tag red">Đỏ: Hết phòng</span></div><p class="muted" id="monthTitle"></p><div class="monthgrid" id="cal"></div><p class="notice">Bấm vào ngày để xem từng căn hộ bên dưới. Ngày trả phòng được tính là ngày trống.</p></div><div class="card"><h3 id="selectedTitle">Chi tiết ngày</h3><div id="roomDayList"></div></div></section>
+<section id="tab3" class="hide"><div class="sectionhead"><h2>Danh sách căn hộ</h2><button class="primary" onclick="openApartment()">+ Thêm căn</button></div><div id="apartmentList"></div><div class="card"><h3>Dữ liệu</h3><p class="notice">Dữ liệu được lưu trên trình duyệt của thiết bị này. Hãy sao lưu định kỳ để tránh mất dữ liệu.</p><div class="row-actions"><button onclick="backup()">Xuất sao lưu JSON</button><button onclick="document.getElementById('restore').click()">Khôi phục</button><input id="restore" type="file" accept="application/json" class="hide" onchange="restoreData(event)"></div></div></section>
+<section id="tab4" class="hide"><div class="sectionhead"><h2>Thu & Chi</h2></div><div class="finance-switch"><button id="financeIncomeBtn" class="active" onclick="financeView('income')">↗ Thu</button><button id="financeExpenseBtn" onclick="financeView('expense')">↘ Chi</button></div><div id="financeIncome"><div class="card"><div class="filterbar compact-filter"><label>Thời gian thu</label><select id="incomePeriod" onchange="setPeriod('income')"><option value="week">Theo tuần</option><option value="month" selected>Theo tháng</option><option value="custom">Khoảng ngày</option></select><div class="two"><div><label>Từ ngày</label><input type="date" id="incomeFrom" onchange="periodChanged('income')"></div><div><label>Đến ngày</label><input type="date" id="incomeTo" onchange="periodChanged('income')"></div></div></div><div class="muted" style="margin-top:12px">Tổng tiền thu · khách đã Check out</div><div class="big" id="reportRevenue">0đ</div></div><div id="incomeRows"></div></div><div id="financeExpense" class="hide"><div class="sectionhead"><h2>Khoản chi</h2><button class="primary" onclick="openExpense()">+ Thêm khoản chi</button></div><div class="card"><div class="filterbar compact-filter"><label>Thời gian chi</label><select id="expensePeriod" onchange="setPeriod('expense')"><option value="week">Theo tuần</option><option value="month" selected>Theo tháng</option><option value="custom">Khoảng ngày</option></select><div class="two"><div><label>Từ ngày</label><input type="date" id="expenseFrom" onchange="periodChanged('expense')"></div><div><label>Đến ngày</label><input type="date" id="expenseTo" onchange="periodChanged('expense')"></div></div></div><div class="muted" style="margin-top:12px">Tổng chi trong kỳ</div><div class="big" id="reportExpense">0đ</div></div><h2>Danh sách khoản chi</h2><div id="expenseList"></div></div></section></main><nav id="nav"><button class="active" onclick="tab(0)"><b>⌂</b>Tổng quan</button><button onclick="tab(1)"><b>▣</b>Đặt trước</button><button onclick="tab(2)"><b>▦</b>Lịch phòng</button><button onclick="tab(3)"><b>⚙</b>Cài đặt</button><button onclick="tab(4)"><b>↗↘</b>Thu Chi</button></nav>
+<dialog id="occupancyDialog"><div class="dialogbody"><div class="flex"><h2>Chi tiết khách thuê</h2><button type="button" onclick="occupancyDialog.close()">✕</button></div><div id="occupancyDetails"></div></div></dialog><dialog id="bookingDialog"><form class="dialogbody" id="bookingForm"><h2 id="bookingTitle">Đặt phòng</h2><input type="hidden" name="id"><label>Họ và tên *</label><input name="name" required maxlength="120"><label>Số điện thoại</label><input name="phone" type="tel" maxlength="30"><label>Căn hộ *</label><select name="apt" required id="aptSelect"></select><div class="two"><div><label>Ngày nhận *</label><input name="start" type="date" required></div><div><label>Ngày trả *</label><input name="end" type="date" required></div></div><input type="hidden" name="status"><div class="two"><div><label>Giá thuê / ngày (đ) *</label><input name="dailyRate" type="number" min="0" required value="0"><label>Tiền cọc (đ)</label><input name="deposit" type="number" min="0" value="0"></div></div><label>Ghi chú</label><textarea name="note" maxlength="1000"></textarea><div class="card" style="background:#f4f8ff;margin-top:15px"><div class="muted">Tiền thuê dự tính</div><div class="big" id="estimated">0đ</div><div class="notice">Giá thuê nhập riêng cho mỗi lượt đặt phòng. Số ngày = ngày trả − ngày nhận; tối thiểu 1 ngày. Tiền cọc được ghi nhận riêng; không tính hai lần vào doanh thu.</div></div><div class="dialogfoot"><button type="button" onclick="bookingDialog.close()">Hủy</button><button class="primary" type="submit">Lưu đặt phòng</button></div></form></dialog>
+<dialog id="aptDialog"><form class="dialogbody" id="aptForm"><h2>Căn hộ</h2><input type="hidden" name="id"><label>Tên căn hộ *</label><input name="name" required maxlength="100"><label>Tên khu</label><input name="area" maxlength="100"><label>Số phòng ngủ (PN)</label><input name="bedrooms" type="number" min="0" max="100" value="1"><div class="dialogfoot"><button type="button" onclick="aptDialog.close()">Hủy</button><button type="submit" class="primary">Lưu căn hộ</button></div></form></dialog>
+<dialog id="expenseDialog"><form class="dialogbody" id="expenseForm"><h2>Khoản chi</h2><input type="hidden" name="id"><label>Ngày chi</label><input name="date" type="date" required><label>Nội dung *</label><input name="title" required maxlength="150"><label>Số tiền (đ) *</label><input name="amount" type="number" min="0" required><label>Ghi chú</label><textarea name="note"></textarea><div class="dialogfoot"><button type="button" onclick="expenseDialog.close()">Hủy</button><button type="submit" class="primary">Lưu khoản chi</button></div></form></dialog><script>
+'use strict';
+const KEY='canho-ios-v2';let db;try{db=JSON.parse(localStorage.getItem(KEY))||{apartments:[],bookings:[],expenses:[]}}catch{db={apartments:[],bookings:[],expenses:[]}};
+if(!Array.isArray(db.apartments)||!Array.isArray(db.bookings)){db={apartments:[],bookings:[],expenses:[]}}if(!Array.isArray(db.expenses))db.expenses=[];
+const $=id=>document.getElementById(id),money=n=>Number(n||0).toLocaleString('vi-VN')+'đ',fmt=s=>s?String(s).split('-').reverse().join('/'):'—',uid=()=>globalThis.crypto?.randomUUID?.()||String(Date.now())+Math.random(),iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),today=()=>iso(new Date()),plus=(s,n)=>{let d=new Date(s+'T12:00:00');d.setDate(d.getDate()+n);return iso(d)},days=(a,b)=>Math.max(0,Math.round((new Date(b+'T12:00:00')-new Date(a+'T12:00:00'))/86400000)),apt=id=>db.apartments.find(a=>a.id===id),total=b=>days(b.start,b.end)*Number(b.dailyRate||0),save=()=>{try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){alert('Không thể lưu dữ liệu: '+e.message)}render()},esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),overlap=(a,b)=>a.start<b.end&&b.start<a.end,occupied=(a,date)=>db.bookings.find(b=>b.apt===a&&['reserved','active'].includes(b.status)&&b.start<=date&&date<b.end),conflict=b=>db.bookings.find(x=>x.id!==b.id&&x.apt===b.apt&&['reserved','active'].includes(x.status)&&overlap(x,b));
+let month=today().slice(0,7),selectedDay=today();
+function tab(i){document.querySelectorAll('main>section').forEach((x,j)=>x.classList.toggle('hide',j!==i));document.querySelectorAll('nav button').forEach((x,j)=>x.classList.toggle('active',j===i));$('heading').textContent=['Tổng quan','Đặt trước','Lịch phòng','Cài đặt','Thu & Chi'][i];render()}
+function formatTimestamp(v){if(!v)return '—';let d=new Date(v);if(isNaN(d.getTime()))return fmt(v.slice(0,10));return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+' · '+String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear()}
+function shortDate(s){if(!s)return '—';let a=String(s).slice(0,10).split('-');return a.length===3?a[2]+'/'+a[1]:'—'}
+function checkoutDate(b){let raw=b.checkedOutAt;if(!raw)return b.end||'';let d=new Date(raw);return isNaN(d.getTime())?String(raw).slice(0,10):iso(d)}
+function matchesGuest(b,q){q=fold(q);if(!q)return true;let a=apt(b.apt);return [b.name,b.phone,a?.name,a?.area].some(x=>fold(x).includes(q))}
+function fold(s){return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase().trim()}
+function bookingCard(b){let a=apt(b.apt);return `<div class="card"><div class="flex"><h3>${esc(b.name)}</h3><span class="tag ${b.status==='active'?'red':'gray'}">${b.status==='active'?'Đang ở':b.status==='reserved'?'Đặt trước':'Đã trả'}</span></div><div class="muted">☎ ${esc(b.phone||'—')}</div><div class="muted">${esc(a?.name||'Căn đã xóa')} · ${esc(a?.area||'Chưa có khu')} · ${Number(a?.bedrooms||0)} PN</div>${b.status==='reserved'?`<div class="reserved-dates">📅 ${shortDate(b.start)} → ${shortDate(b.end)}</div>`:''}${b.checkedInAt?`<div class="muted">Check in: ${formatTimestamp(b.checkedInAt)}</div>`:''}<p class="booking-summary">${fmt(b.start)} → ${fmt(b.end)} · ${days(b.start,b.end)} ngày<br>Giá/ngày: <b>${money(b.dailyRate)}</b> · Cọc: <b>${money(b.deposit)}</b><br>Tổng tiền thuê: <b>${money(total(b))}</b>${b.status==='reserved'?'':`<br>Phạt: <b>${money(b.penalty||0)}</b><br><strong>Cần thanh toán: ${money(Math.max(0,total(b)+Number(b.penalty||0)-Number(b.deposit||0)))}</strong>`}</p>${b.note?`<p class="notice">${esc(b.note)}</p>`:''}<div class="row-actions"><button onclick="openBooking('${b.status}','${b.id}')">Sửa</button>${b.status==='reserved'?`<button class="primary" onclick="checkIn('${b.id}')">Check in</button>`:''}${b.status==='active'?`<button onclick="checkOut('${b.id}')">Check out</button>`:''}<button class="danger" onclick="deleteBooking('${b.id}')">Xóa</button></div></div>`}
+function activeTile(b){let a=apt(b.apt);return `<button type="button" class="occupancy-tile" onclick="showOccupancy('${b.id}')" title="Xem chi tiết ${esc(a?.name||'căn hộ')}"><div class="tile-apt">🏠 ${esc(a?.name||'Căn đã xóa')}</div><div class="tile-meta">${esc(a?.area||'Chưa có khu')} · ${Number(a?.bedrooms||0)} PN</div><div class="tile-guest">👤 ${esc(b.name)}</div><div class="tile-meta">☎ ${esc(b.phone||'—')}</div><div class="tile-checkin">Check in: ${b.checkedInAt?formatTimestamp(b.checkedInAt):"Chưa ghi nhận"}</div><div class="tile-meta">Trả dự kiến: ${fmt(b.end)}</div><div class="tile-bottom">${money(b.dailyRate)}/ngày</div></button>`}
+function renderActiveList(){let q=$('activeSearch')?.value||'';let active=db.bookings.filter(b=>b.status==='active'&&matchesGuest(b,q));$('activeList').innerHTML=active.map(activeTile).join('')||'<div class="empty">Không có khách phù hợp</div>'}
+function showOccupancy(id){let b=db.bookings.find(x=>x.id===id);if(!b)return;$('occupancyDetails').innerHTML=bookingCard(b)+`<div class="card"><label>Tiền phạt (đ)</label><div class="flex"><input id="penaltyAmount" type="number" min="0" step="1000" value="${Number(b.penalty||0)}"><button class="primary" onclick="savePenalty('${b.id}')">Lưu phạt</button></div><p class="notice">Cần thanh toán = Tổng tiền thuê + Tiền phạt − Tiền cọc (tối thiểu 0đ).</p></div>`;$('occupancyDialog').showModal()}
+function savePenalty(id){let b=db.bookings.find(x=>x.id===id),v=Number($('penaltyAmount').value);if(!b||!Number.isFinite(v)||v<0){alert('Tiền phạt không hợp lệ');return}b.penalty=v;save();showOccupancy(id)}
+function renderReservedList(){let date=$('reservedDate')?.value||'',reserved=db.bookings.filter(b=>b.status==='reserved'&&(!date||(b.start<=date&&date<b.end))&&matchesGuest(b,$('reservedSearch')?.value||''));$('reservedList').innerHTML=reserved.map(bookingCard).join('')||'<div class="empty">Không có khách đặt trước trong ngày đã chọn</div>'}
+function render(){let t=today(),active=db.bookings.filter(b=>b.status==='active'),reserved=db.bookings.filter(b=>b.status==='reserved');$('activeCount').textContent=active.length;$('freeCount').textContent=db.apartments.filter(a=>!occupied(a.id,t)).length;renderActiveList();renderReservedList();$('apartmentList').innerHTML=db.apartments.map(a=>`<div class="card"><div class="flex"><div><h3>${esc(a.name)}</h3><div class="muted">${esc(a.area||'Chưa có khu')} · ${Number(a.bedrooms)||0} PN</div><span class="muted">Giá thỏa thuận khi đặt phòng</span></div><span class="tag ${occupied(a.id,t)?'red':''}">${occupied(a.id,t)?'Đã đặt / thuê':'Trống'}</span></div><div class="row-actions"><button onclick="openApartment('${a.id}')">Sửa</button><button class="danger" onclick="deleteApartment('${a.id}')">Xóa</button></div></div>`).join('')||'<div class="empty">Chưa có căn hộ. Nhấn + Thêm căn để bắt đầu.</div>';renderCalendar();renderReport()}
+function renderCalendar(){let [y,m]=month.split('-').map(Number),count=new Date(y,m,0).getDate();$('monthTitle').textContent='Tháng '+m+'/'+y;let offset=(new Date(y,m-1,1).getDay()+6)%7,h=['T2','T3','T4','T5','T6','T7','CN'].map(d=>`<div class="weekday">${d}</div>`).join('');for(let i=0;i<offset;i++)h+='<div class="monthday blank"></div>';for(let i=1;i<=count;i++){let d=month+'-'+String(i).padStart(2,'0'),busy=db.apartments.filter(a=>occupied(a.id,d)).length;h+=`<button type="button" class="monthday ${d<today()?'past':db.apartments.length>0&&busy===db.apartments.length?'busy':''} ${d===selectedDay?'selected':''}" onclick="selectDay('${d}')"><strong>${i}</strong><small>${d<today()?'Đã qua':db.apartments.length&&busy===db.apartments.length?'Hết phòng':(db.apartments.length-busy)+' trống'}</small></button>`}$('cal').innerHTML=h;renderDayRooms()}
+function selectDay(d){selectedDay=d;renderCalendar()}
+function renderDayRooms(){
+ $('selectedTitle').textContent='Phòng ngày '+selectedDay.split('-').reverse().join('/');
+ $('roomDayList').innerHTML=db.apartments.map(a=>{
+  let b=occupied(a.id,selectedDay),action=b?`openBooking('${b.status}','${b.id}')`:`openBooking('reserved',null,'${a.id}','${selectedDay}')`;
+  return `<button type="button" class="room-square ${b?'busy':'free'}" onclick="${action}" title="${b?'Xem chi tiết khách':'Đặt phòng'}">
+   <span class="room-square-name">${esc(a.name)}</span>
+   <span class="room-square-sub">${esc(a.area||'Chưa có khu')} · ${Number(a.bedrooms)||0} PN</span>
+   <span class="room-square-state">${b?'● '+(b.status==='active'?'Đang ở':'Đặt trước'):'● Trống'}</span>
+   ${b?`<span class="room-square-guest">${esc(b.name)}</span><span class="room-square-dates">${shortDate(b.start)} → ${shortDate(b.end)}</span><span class="room-square-phone">☎ ${esc(b.phone||'Chưa có SĐT')}</span>`:'<span class="room-square-guest">+ Đặt phòng</span>'}
+  </button>`
+ }).join('')||'<div class="empty">Chưa có căn hộ</div>';
+}
+
+function moveMonth(n){let [y,m]=month.split('-').map(Number),d=n===0?new Date():new Date(y,m-1+n,1);month=iso(d).slice(0,7);selectedDay=n===0?today():month+'-01';renderCalendar()}
+function openBooking(status='reserved',id=null,apartmentId=null,date=null){if(!db.apartments.length){alert('Vui lòng thêm căn hộ trong tab Cài đặt trước.');tab(3);return}let b=db.bookings.find(x=>x.id===id),f=$('bookingForm');f.reset();f.elements.id.value=b?.id||'';$('aptSelect').innerHTML=db.apartments.map(a=>`<option value="${esc(a.id)}">${esc(a.name)}</option>`).join('');f.elements.name.value=b?.name||'';f.elements.phone.value=b?.phone||'';f.elements.apt.value=b?.apt||apartmentId||db.apartments[0].id;f.elements.start.value=b?.start||date||today();f.elements.end.value=b?.end||plus(date||today(),1);f.elements.status.value=b?.status||status;f.elements.dailyRate.value=b?.dailyRate??0;f.elements.deposit.value=b?.deposit||0;f.elements.note.value=b?.note||'';$('bookingTitle').textContent=b?'Sửa thông tin khách':'Thêm đặt phòng';estimate();$('bookingDialog').showModal()}
+function estimate(){let f=$('bookingForm');$('estimated').textContent=money(days(f.elements.start.value,f.elements.end.value)*Number(f.elements.dailyRate.value||0))}['start','end','dailyRate'].forEach(k=>$('bookingForm').elements[k].addEventListener('input',estimate));
+$('bookingForm').addEventListener('submit',e=>{e.preventDefault();let f=e.target,old=db.bookings.find(x=>x.id===f.elements.id.value),b={id:f.elements.id.value||uid(),name:f.elements.name.value.trim(),phone:f.elements.phone.value.trim(),apt:f.elements.apt.value,start:f.elements.start.value,end:f.elements.end.value,status:old?.status||f.elements.status.value||'reserved',dailyRate:Number(f.elements.dailyRate.value),deposit:Number(f.elements.deposit.value||0),penalty:Number(old?.penalty||0),note:f.elements.note.value.trim(),createdAt:old?.createdAt||today(),bookedAt:old?.bookedAt||new Date().toISOString(),updatedAt:new Date().toISOString(),checkedInAt:old?.checkedInAt||null,checkedOutAt:old?.checkedOutAt||null};if(!old&&b.status==='active'){b.start=today();b.checkedInAt=new Date().toISOString()}if(!b.name||!apt(b.apt)||days(b.start,b.end)<1){alert('Kiểm tra tên khách, căn hộ và ngày trả phải sau ngày nhận.');return}if(!Number.isFinite(b.dailyRate)||b.dailyRate<0||!Number.isFinite(b.deposit)||b.deposit<0){alert('Số tiền không hợp lệ');return}let c=conflict(b);if(c){alert('Trùng lịch với khách '+c.name+' ('+fmt(c.start)+' → '+fmt(c.end)+').');return}let i=db.bookings.findIndex(x=>x.id===b.id);if(i<0)db.bookings.push(b);else db.bookings[i]=b;save();$('bookingDialog').close();if(!old&&b.status==='active')tab(0)});
+function checkIn(id){let b=db.bookings.find(x=>x.id===id);if(!b||b.status!=='reserved')return;let now=today();if(now<b.start){if(!confirm('Khách check-in sớm. Đổi ngày nhận phòng từ '+b.start+' thành hôm nay ('+now+')? Giá thuê sẽ tính lại theo số ngày mới.'))return;let next={...b,start:now};if(days(next.start,next.end)<1){alert('Ngày trả phòng đã qua. Hãy sửa ngày trả trước khi check-in.');return}let c=conflict(next);if(c){alert('Không thể check-in sớm vì trùng lịch với '+c.name);return}b.start=now}else if(now>=b.end){alert('Ngày trả phòng đã qua. Hãy sửa ngày trả trước khi check-in.');return}b.status='active';b.checkedInAt=new Date().toISOString();save();tab(0)}
+function checkOut(id){let b=db.bookings.find(x=>x.id===id);if(!b||b.status!=='active')return;if(!confirm('Xác nhận khách đã trả phòng?'))return;let now=today();if(now<b.end&&now>b.start&&confirm('Khách trả sớm. Đổi ngày trả thành hôm nay để tính lại tiền thuê?'))b.end=now;b.status='done';b.checkedOutAt=new Date().toISOString();save();$('occupancyDialog').close();financeView('income');setPeriod('income');tab(4)}
+function deleteBooking(id){if(confirm('Xóa đặt phòng này?')){db.bookings=db.bookings.filter(b=>b.id!==id);save()}}
+function openApartment(id=null){let a=db.apartments.find(x=>x.id===id),f=$('aptForm');f.reset();f.elements.id.value=a?.id||'';f.elements.name.value=a?.name||'';f.elements.area.value=a?.area||'';f.elements.bedrooms.value=a?.bedrooms??1;$('aptDialog').showModal()}
+$('aptForm').addEventListener('submit',e=>{e.preventDefault();let f=e.target,a={id:f.elements.id.value||uid(),name:f.elements.name.value.trim(),area:f.elements.area.value.trim(),bedrooms:Number(f.elements.bedrooms.value)};if(!a.name||!Number.isFinite(a.bedrooms)||a.bedrooms<0){alert('Thông tin căn hộ không hợp lệ');return}let i=db.apartments.findIndex(x=>x.id===a.id);if(i<0)db.apartments.push(a);else db.apartments[i]=a;save();$('aptDialog').close()});function deleteApartment(id){if(db.bookings.some(b=>b.apt===id)){alert('Căn hộ có lịch đặt phòng, không thể xóa.');return}if(confirm('Xóa căn hộ này?')){db.apartments=db.apartments.filter(a=>a.id!==id);save()}}
+function openExpense(id=null){let e=db.expenses.find(x=>x.id===id),f=$('expenseForm');f.reset();f.elements.id.value=e?.id||'';f.elements.date.value=e?.date||today();f.elements.title.value=e?.title||'';f.elements.amount.value=e?.amount??0;f.elements.note.value=e?.note||'';$('expenseDialog').showModal()}
+$('expenseForm').addEventListener('submit',e=>{e.preventDefault();let f=e.target,v={id:f.elements.id.value||uid(),date:f.elements.date.value,title:f.elements.title.value.trim(),amount:Number(f.elements.amount.value),note:f.elements.note.value.trim()};if(!v.date||!v.title||!Number.isFinite(v.amount)||v.amount<0){alert('Khoản chi không hợp lệ');return}let i=db.expenses.findIndex(x=>x.id===v.id);if(i<0)db.expenses.push(v);else db.expenses[i]=v;save();$('expenseDialog').close()});function deleteExpense(id){if(confirm('Xóa khoản chi?')){db.expenses=db.expenses.filter(x=>x.id!==id);save()}}
+function localISO(d){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
+function parseLocal(s){let [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)}
+function addDays(s,n){let d=parseLocal(s);d.setDate(d.getDate()+n);return localISO(d)}
+function periodChanged(kind){let from=$(kind+'From').value,to=$(kind+'To').value;if(from&&to&&from>to){$(kind+'To').value=from}renderReport()}
+function setPeriod(kind,anchor){let type=$(kind+'Period').value,d=anchor?parseLocal(anchor):parseLocal(today());if(type==='custom'){if(!$(kind+'From').value)$(kind+'From').value=localISO(d);if(!$(kind+'To').value)$(kind+'To').value=localISO(d);renderReport();return}
+let from,to;if(type==='week'){let dow=(d.getDay()+6)%7;d.setDate(d.getDate()-dow);from=localISO(d);d.setDate(d.getDate()+6);to=localISO(d)}else{from=localISO(new Date(d.getFullYear(),d.getMonth(),1));to=localISO(new Date(d.getFullYear(),d.getMonth()+1,0))}
+$(kind+'From').value=from;$(kind+'To').value=to;renderReport()}
+function shiftPeriod(kind,delta){let type=$(kind+'Period').value,from=$(kind+'From').value||today(),to=$(kind+'To').value||from;if(type==='month'){let d=parseLocal(from);d.setMonth(d.getMonth()+delta);setPeriod(kind,localISO(d))}else if(type==='week'){setPeriod(kind,addDays(from,7*delta))}else{let len=Math.round((parseLocal(to)-parseLocal(from))/86400000)+1;$(kind+'From').value=addDays(from,delta*len);$(kind+'To').value=addDays(to,delta*len);renderReport()}}
+function bounds(kind){let from=$(kind+'From').value||today(),to=$(kind+'To').value||today();return [from,addDays(to,1)]}
+function financeView(which){$('financeIncome').classList.toggle('hide',which!=='income');$('financeExpense').classList.toggle('hide',which!=='expense');$('financeIncomeBtn').classList.toggle('active',which==='income');$('financeExpenseBtn').classList.toggle('active',which==='expense')}
+function renderReport(){let [start,end]=bounds('income'),[expenseStart,expenseEnd]=bounds('expense');
+let revenue=db.bookings.filter(b=>b.status==='done' && checkoutDate(b)>=start && checkoutDate(b)<end).reduce((sum,b)=>sum+total(b)+Number(b.penalty||0),0),
+completed=db.bookings.filter(b=>b.status==='done'&&checkoutDate(b)>=start&&checkoutDate(b)<end).sort((a,b)=>checkoutDate(b).localeCompare(checkoutDate(a))),
+expenses=db.expenses.filter(e=>e.date>=expenseStart&&e.date<expenseEnd),expense=expenses.reduce((s,e)=>s+Number(e.amount||0),0);
+
+$('reportRevenue').textContent=money(revenue);$('reportExpense').textContent=money(expense);
+$('incomeRows').innerHTML=completed.length?`<div class="income-head"><span>Khách / Căn hộ</span><span>Check in / Check out</span><span>Ngày · Tổng tiền</span></div>`+completed.map(b=>`<div class="income-row"><span><b>${esc(b.name)}</b><small>☎ ${esc(b.phone||'—')}</small><small>${esc(apt(b.apt)?.name||'Căn đã xóa')}</small></span><span><small>Vào: ${formatTimestamp(b.checkedInAt)}</small><small>Ra: ${formatTimestamp(b.checkedOutAt)}</small></span><span><small>${days(b.start,b.end)} ngày</small><strong>${money(total(b)+Number(b.penalty||0))}</strong></span></div>`).join(''):'<div class="empty income-empty">Chưa có khách Check out trong khoảng ngày này</div>';
+$('expenseList').innerHTML=expenses.sort((a,b)=>b.date.localeCompare(a.date)).map(e=>`<div class="card"><div class="flex"><div><b>${esc(e.title)}</b><div class="muted">${esc(e.date)} · ${esc(e.note||'')}</div></div><b>${money(e.amount)}</b></div><div class="row-actions"><button onclick="openExpense('${e.id}')">Sửa</button><button class="danger" onclick="deleteExpense('${e.id}')">Xóa</button></div></div>`).join('')||'<div class="empty">Chưa có khoản chi trong khoảng ngày đã chọn</div>'}
+function backup(){let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='sao-luu-can-ho-'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}async function restoreData(e){let file=e.target.files?.[0];if(!file)return;try{let v=JSON.parse(await file.text());if(!Array.isArray(v.apartments)||!Array.isArray(v.bookings))throw Error('Định dạng không hợp lệ');if(!Array.isArray(v.expenses))v.expenses=[];if(confirm('Khôi phục sẽ ghi đè toàn bộ dữ liệu hiện tại. Tiếp tục?')){db=v;save()}}catch(err){alert('Không đọc được dữ liệu: '+err.message)}e.target.value=''}setPeriod('income');setPeriod('expense');render();
+</script></body></html>
